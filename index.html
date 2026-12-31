@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ezhil Bharathi M | Portfolio</title>
-  <meta name="description" content="Personal portfolio of Ezhil Bharathi M — CBSE Class 12 student from Chennai building with Python, SQL, and creative design tools." />
+  <meta name="description" content="School Pupil Leader (SPL), CBSE Class 12 student, and aspiring entrepreneur passionate about Computer Science, Artificial Intelligence, and emerging technologies." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -218,8 +218,8 @@
 
     .bio {
       color: var(--muted);
-      font-size: 0.98rem;
-      max-width: 50ch;
+      font-size: 0.96rem;
+      max-width: 56ch;
     }
 
     /* Photo Card */
@@ -344,6 +344,42 @@
       color: var(--text);
     }
 
+    /* About Card */
+    .about-card {
+      grid-column: span 12;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .about-card h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .about-card p {
+      color: var(--muted);
+      font-size: 0.96rem;
+      line-height: 1.65;
+    }
+
+    .pillars {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 0.25rem;
+    }
+
+    .pillar {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: var(--cyan);
+    }
+
     /* Terminal Project Card */
     .project-card {
       grid-column: span 7;
@@ -433,24 +469,25 @@
       transform: translateY(-2px);
     }
 
-    /* Quote Card */
+    /* Motto Banner Card */
     .quote-card {
       grid-column: span 12;
       text-align: center;
       padding: 1.75rem 1.5rem;
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.08), rgba(167, 139, 250, 0.08));
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.09), rgba(167, 139, 250, 0.09));
     }
 
     .quote-text {
-      font-size: 1.05rem;
-      font-weight: 500;
-      color: #f1f5f9;
-      margin-bottom: 0.35rem;
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: #ffffff;
+      margin-bottom: 0.4rem;
     }
 
     .quote-sub {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.76rem;
+      font-size: 0.8rem;
       color: var(--muted);
     }
 
@@ -467,6 +504,7 @@
       .photo-card { grid-column: span 12; order: -1; }
       .photo-frame { min-height: 280px; }
       .social-card { grid-column: span 12; }
+      .about-card { grid-column: span 12; }
       .project-card { grid-column: span 12; }
       .skills-card { grid-column: span 12; }
     }
@@ -480,11 +518,11 @@
     <div class="bento">
       <!-- Hero -->
       <section class="card hero-card">
-        <span class="status-pill"><span class="pulse"></span> Chennai, India · Open to connect</span>
+        <span class="status-pill"><span class="pulse"></span> Former SPL · Chennai, India</span>
         <h1>Ezhil Bharathi M</h1>
         <p class="typing-line">&gt; <span id="typed"></span><span class="cursor"></span></p>
         <p class="bio">
-          CBSE Class 12 student exploring Mathematics, Physics, Chemistry, and Computer Science—turning ideas into clean Python &amp; SQL projects.
+          School student passionate about leadership, technology, and innovation—building toward entrepreneurship with Computer Science and AI.
         </p>
       </section>
 
@@ -543,6 +581,27 @@
         <span class="arrow">↗</span>
       </a>
 
+      <!-- About (LinkedIn Bio) -->
+      <section class="card about-card">
+        <span class="card-label">// About</span>
+        <h2>Leadership, Technology &amp; Initiative</h2>
+        <p>
+          I am a school student with a passion for leadership, technology, and innovation. Having served as a School Pupil Leader (SPL), I have developed valuable skills in leadership, teamwork, communication, and responsibility.
+        </p>
+        <p>
+          I enjoy exploring new ideas, learning from experiences, and taking on challenges that help me grow. I have a keen interest in Computer Science, Artificial Intelligence, and emerging technologies.
+        </p>
+        <p>
+          I aspire to become an entrepreneur, build innovative solutions, and create a positive impact on society. I believe in continuous learning, taking initiative, and turning ideas into opportunities.
+        </p>
+        <div class="pillars">
+          <span class="pillar">School Pupil Leader (SPL)</span>
+          <span class="pillar">Leadership &amp; Teamwork</span>
+          <span class="pillar">Computer Science &amp; AI</span>
+          <span class="pillar">Aspiring Entrepreneur</span>
+        </div>
+      </section>
+
       <!-- Featured Project -->
       <section class="card project-card">
         <span class="card-label">// Featured Project</span>
@@ -575,10 +634,10 @@
         </div>
       </section>
 
-      <!-- Guiding Quote -->
+      <!-- Motto Banner -->
       <section class="card quote-card">
-        <p class="quote-text">"தெய்வத்தான் ஆகா தெனினும் முயற்சிதன் மெய்வருத்தக் கூலி தரும்."</p>
-        <p class="quote-sub">— Thirukkural · Effort always pays off</p>
+        <p class="quote-text">Dream Big. Learn Continuously. Lead with Purpose.</p>
+        <p class="quote-sub">"தெய்வத்தான் ஆகா தெனினும் முயற்சிதன் மெய்வருத்தக் கூலி தரும்."</p>
       </section>
     </div>
 
@@ -597,10 +656,10 @@
 
     // Rotating typing effect
     const roles = [
-      'CBSE Class 12 Student',
-      'Python & SQL Builder',
-      'Library Management System Dev',
-      'Design & Tech Enthusiast'
+      'Former School Pupil Leader (SPL)',
+      'Computer Science & AI Enthusiast',
+      'Aspiring Entrepreneur',
+      'Python & SQL Builder'
     ];
     const typedEl = document.getElementById('typed');
     let roleIndex = 0, charIndex = 0, deleting = false;
