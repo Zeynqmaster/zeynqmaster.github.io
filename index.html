@@ -1,134 +1,289 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Ezhil Bharathi M — Portfolio</title>
-  <meta name="description" content="Ezhil Bharathi M — CBSE Class 12 student at Velammal Vidyalaya, Chennai, building Python and SQL projects including a Library Management System." />
-  <meta property="og:title" content="Ezhil Bharathi M — Portfolio" />
-  <meta property="og:description" content="CBSE Class 12 student at Velammal Vidyalaya, Chennai, working on Python and SQL projects." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://zeynqmaster.github.io/" />
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Ezhil Bharathi M",
-    "url": "https://zeynqmaster.github.io/",
-    "affiliation": {
-      "@type": "School",
-      "name": "Velammal Vidyalaya"
-    },
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Chennai",
-      "addressRegion": "Tamil Nadu",
-      "addressCountry": "IN"
-    },
-    "sameAs": [
-      "https://github.com/Zeynqmaster",
-      "https://www.linkedin.com/in/ezhil-bharathi-m-989555398/"
-    ]
-  }
-  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ezhil Bharathi M | Portfolio</title>
+  <meta name="description" content="Personal portfolio of Ezhil Bharathi M — CBSE Class 12 student from Chennai, exploring Python, SQL, and software development." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #0f172a;
       --card: #1e293b;
+      --card-hover: #273549;
       --text: #f8fafc;
       --muted: #94a3b8;
-      --accent: #818cf8;
-      --border: #334155;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --border: rgba(148, 163, 184, 0.15);
+      --insta-grad: linear-gradient(135deg, #f58529, #dd2a7b, #8134af);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
       color: var(--text);
       line-height: 1.6;
-      padding: 48px 20px;
+      min-height: 100vh;
+      padding: 2rem 1rem 4rem;
     }
-    .wrap { max-width: 760px; margin: 0 auto; }
-    header { margin-bottom: 36px; }
-    h1 { font-size: 2.2rem; letter-spacing: -0.02em; }
-    .sub { color: var(--muted); margin-top: 6px; font-size: 1.05rem; }
-    .links { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
-    .links a {
-      color: var(--text);
-      text-decoration: none;
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* Hero / Profile Header */
+    .hero {
+      background: var(--card);
       border: 1px solid var(--border);
-      padding: 8px 14px;
-      border-radius: 8px;
+      border-radius: 20px;
+      padding: 2.25rem 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .avatar-wrap {
+      flex-shrink: 0;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+    }
+
+    .avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background-color: #0f172a;
+      display: block;
+    }
+
+    .hero-text h1 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.25rem;
+    }
+
+    .subtitle {
+      color: var(--accent);
+      font-size: 0.95rem;
+      font-weight: 500;
+      margin-bottom: 0.65rem;
+    }
+
+    .bio {
+      color: var(--muted);
       font-size: 0.95rem;
     }
-    .links a:hover { border-color: var(--accent); color: var(--accent); }
-    section { margin-bottom: 28px; }
-    h2 { font-size: 1.1rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); margin-bottom: 12px; }
+
+    /* Social Links Row */
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .social-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1rem;
+      border-radius: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .social-btn:hover {
+      transform: translateY(-2px);
+      background: var(--card-hover);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .social-btn.insta:hover {
+      background: var(--insta-grad);
+      border-color: transparent;
+    }
+
+    .social-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    /* Content Cards */
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px 20px;
-      margin-bottom: 12px;
+      border-radius: 18px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 1.25rem;
     }
-    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .card h2 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: var(--text);
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
     .tag {
-      background: var(--card);
-      border: 1px solid var(--border);
-      padding: 6px 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 0.35rem 0.8rem;
       border-radius: 999px;
-      font-size: 0.9rem;
+      font-size: 0.85rem;
+      font-weight: 500;
     }
-    footer { color: var(--muted); font-size: 0.9rem; margin-top: 40px; border-top: 1px solid var(--border); padding-top: 18px; }
+
+    .project-title {
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .project-desc {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .project-meta {
+      font-size: 0.82rem;
+      color: var(--accent);
+    }
+
+    .quote {
+      font-style: italic;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-left: 3px solid var(--accent);
+      padding-left: 0.9rem;
+      margin-top: 0.25rem;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 1.75rem 1.25rem;
+      }
+      .social-grid {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <header>
-      <h1>Ezhil Bharathi M</h1>
-      <p class="sub">CBSE Class 12 Student · Velammal Vidyalaya, Chennai · Python &amp; SQL</p>
-      <div class="links">
-        <a href="https://github.com/Zeynqmaster">GitHub</a>
-        <a href="https://www.linkedin.com/in/ezhil-bharathi-m-989555398/">LinkedIn</a>
+  <main class="container">
+    <!-- Profile Header -->
+    <section class="hero">
+      <div class="avatar-wrap">
+        <!-- Upload your photo to the repo and name it profile.jpg -->
+        <img src="profile.jpg" alt="Ezhil Bharathi M" class="avatar" />
       </div>
-    </header>
-
-    <section>
-      <h2>About</h2>
-      <div class="card">
-        <p>Ezhil Bharathi M is a CBSE Class 12 student at Velammal Vidyalaya in Chennai studying Mathematics, Physics, Chemistry, Computer Science, English, and Physical Education, with hands-on work in Python, SQL, and spreadsheets.</p>
-      </div>
-    </section>
-
-    <section>
-      <h2>Projects</h2>
-      <div class="card">
-        <h3>Library Management System</h3>
-        <p class="sub">Python · mysql.connector · SQL</p>
-        <p style="margin-top:8px;">Class 12 Computer Science project managing books, members, and SQL database queries.</p>
+      <div class="hero-text">
+        <h1>Ezhil Bharathi M</h1>
+        <p class="subtitle">CBSE Class 12 Student · Chennai, Tamil Nadu</p>
+        <p class="bio">
+          Focused on Mathematics, Physics, Chemistry, and Computer Science—building practical projects with Python and SQL.
+        </p>
       </div>
     </section>
 
-    <section>
-      <h2>Skills</h2>
-      <div class="tags">
+    <!-- Social Links -->
+    <nav class="social-grid" aria-label="Social links">
+      <!-- Replace YOUR_INSTAGRAM_USERNAME with your handle -->
+      <a href="https://instagram.com/YOUR_INSTAGRAM_USERNAME" target="_blank" rel="noopener noreferrer" class="social-btn insta">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5A4.25 4.25 0 0 0 7.75 20.5h8.5a4.25 4.25 0 0 0 4.25-4.25v-8.5a4.25 4.25 0 0 0-4.25-4.25h-8.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm5.25-.88a1.13 1.13 0 1 1 0 2.26 1.13 1.13 0 0 1 0-2.26Z"/>
+        </svg>
+        Instagram
+      </a>
+
+      <!-- Replace YOUR_LINKEDIN_URL with your exact profile URL -->
+      <a href="https://www.linkedin.com/in/YOUR_LINKEDIN_URL" target="_blank" rel="noopener noreferrer" class="social-btn">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/>
+        </svg>
+        LinkedIn
+      </a>
+
+      <a href="https://github.com/zeynqmaster" target="_blank" rel="noopener noreferrer" class="social-btn">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/>
+        </svg>
+        GitHub
+      </a>
+    </nav>
+
+    <!-- Skills -->
+    <section class="card">
+      <h2>Skills &amp; Tools</h2>
+      <div class="skills">
         <span class="tag">Python</span>
-        <span class="tag">SQL</span>
+        <span class="tag">MySQL / SQL</span>
+        <span class="tag">mysql.connector</span>
         <span class="tag">Microsoft Excel</span>
-        <span class="tag">CBSE Class 12 CS</span>
+        <span class="tag">Canva</span>
+        <span class="tag">Adobe Express</span>
       </div>
     </section>
 
-    <section>
-      <h2>Certifications</h2>
-      <div class="card">
-        <h3>Microsoft Excel</h3>
-        <p class="sub">Coursera · November 2025</p>
-      </div>
+    <!-- Featured Project -->
+    <section class="card">
+      <h2>Featured Project</h2>
+      <div class="project-title">Library Management System</div>
+      <p class="project-desc">
+        A CBSE Class 12 Computer Science application built in Python with MySQL database integration for managing book records, issuing, and returns using structured SQL queries.
+      </p>
+      <p class="project-meta">Python · MySQL · CRUD Operations</p>
+    </section>
+
+    <!-- Motto -->
+    <section class="card">
+      <h2>Guiding Line</h2>
+      <p class="quote">
+        "தெய்வத்தான் ஆகா தெனினும் முயற்சிதன் மெய்வருத்தக் கூலி தரும்."
+      </p>
     </section>
 
     <footer>
-      <p>Ezhil Bharathi M · Chennai, Tamil Nadu</p>
+      © 2026 Ezhil Bharathi M · Built with GitHub Pages
     </footer>
   </main>
 </body>
